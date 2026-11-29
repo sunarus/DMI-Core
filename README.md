@@ -82,6 +82,10 @@ python3 -m unittest discover -s tests -v
 - ❌ Tidak pernah meminta seed phrase / private key — jangan pernah memberikannya ke bot mana pun.
 - ❌ Tidak menyimpan token di dalam kode — semua rahasia lewat environment / `.env` (yang di-`.gitignore`).
 
+## Pemilik / Owner
+
+Dibuat oleh pemilik wallet publik `0xbb7ae3f19aafe374eecedec0d65611d445921826` (wallet mint NFT, profil OpenSea `defisniper`). Wallet ini dipakai sebagai default `WATCH_WALLETS` di `.env.example`.
+
 ## Lisensi
 
 MIT — lihat `LICENSE`.
