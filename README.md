@@ -6,7 +6,8 @@ bot. Bot pertama yang memakainya: [nft-mint-alert-bot](https://github.com/sunaru
 
 > **English summary:** a tiny Python toolkit shared by DMI's Telegram bots
 > and mini-apps: env config, a Telegram client, atomic JSON state, read-only
-> wallet helpers, and scheduling helpers. Alerts only — it never mints, signs,
+> wallet helpers (EVM + Solana), Mini App initData validation, a bot
+> scaffolder, and scheduling helpers. Alerts only — it never mints, signs,
 > claims, or moves funds.
 
 ## Semua repositori DMI
@@ -44,8 +45,10 @@ DMI-Core adalah repositori utama — semua repositori di bawah ini terhubung ke 
 | `telegram.py` | Klien kecil Telegram Bot API: `send_message` dengan retry, timeout, dan mode dry-run. Termasuk helper escape MarkdownV2. |
 | `state.py` | Penyimpanan state JSON atomik (tulis file sementara + `os.replace`) + dedup alert (`has_alerted` / `mark_alerted`). |
 | `wallets.py` | Helper wallet **read-only**: validasi/normalisasi alamat EVM dan cek klaim airdrop lewat Northline Unclaimed API (gratis, tanpa key). |
+| `solana.py` | Helper wallet Solana **read-only**: validasi alamat (decode base58 stdlib, tepat 32 byte) dan cek saldo SOL lewat JSON-RPC publik. Tidak pernah menandatangani atau mengirim apa pun. |
+| `webapp.py` | Validasi initData Telegram Mini App (HMAC-SHA256, resep resmi Telegram) + cek umur `auth_date`. Melempar `WebAppValidationError` bila tanda tangan salah / kedaluwarsa / rusak. |
 | `scheduler.py` | Helper waktu mint (WITA, UTC+8): `parse_time`, `opens_within`, dan `run_interval`. |
-| `__main__.py` | Perintah `python -m dmi_core doctor` — periksa konfigurasi dan cek klaim wallet. |
+| `__main__.py` | Perintah `python -m dmi_core doctor` — periksa konfigurasi dan cek klaim wallet — dan `python -m dmi_core init NAMA` — buat kerangka bot baru. |
 
 ## Instalasi
 
@@ -84,7 +87,7 @@ WATCH_WALLETS=0xbb7a...1826,0xdfae...0d5e python -m dmi_core doctor
 Contoh keluaran:
 
 ```
-DMI Core AI v0.1.0 — doctor check
+DMI Core AI v0.2.0 — doctor check
 Konfigurasi:
   TELEGRAM_BOT_TOKEN: KOSONG
   TELEGRAM_CHAT_ID: KOSONG
@@ -95,6 +98,65 @@ Doctor selesai: semua OK.
 ```
 
 Nilai rahasia (token) tidak pernah dicetak.
+
+## Validasi initData Mini App
+
+Server bot harus memastikan data dari Mini App memang berasal dari
+Telegram. `validate_init_data` mengikuti resep resmi Telegram
+(secret key = HMAC-SHA256 `"WebAppData"` atas bot token, data-check
+string = pasangan `kunci=nilai` terurut digabung `\n`) dan memeriksa
+umur `auth_date` (default maksimal 24 jam, bisa diubah lewat
+`max_age`):
+
+```python
+from dmi_core import WebAppValidationError, validate_init_data
+
+try:
+    data = validate_init_data(init_data, bot_token)
+except WebAppValidationError as exc:
+    # tanda tangan salah, kedaluwarsa, atau input rusak — tolak
+    raise
+user = data["user"]  # sudah diurai jadi dict
+```
+
+Bot token jangan pernah masuk ke log atau ke kode yang di-commit.
+
+## Helper Solana (read-only)
+
+```python
+from dmi_core import get_sol_balance, is_valid_solana_address
+
+is_valid_solana_address("6W499qwexkC9v4vCNG8Z5pSZKUWVoArBW4X5stXWb9DZ")  # True
+get_sol_balance("6W499qwexkC9v4vCNG8Z5pSZKUWVoArBW4X5stXWb9DZ")         # 12.34 (SOL)
+```
+
+Validasi alamat memakai decode base58 murni stdlib (tepat 32 byte,
+tanpa dependensi baru). Saldo diambil dari JSON-RPC publik Solana
+(`getBalance`); bila RPC gagal, error dilempar — tidak pernah
+diam-diam mengembalikan 0. Modul ini tidak pernah menandatangani
+atau mengirim transaksi.
+
+## `dmi init` — scaffold bot baru
+
+```bash
+python -m dmi_core init bot-saya
+python -m dmi_core init bot-saya --dir /path/ke/dir --force
+```
+
+Menulis `main.py` (bot `/start` + echo, polling getUpdates),
+`.env.example`, `.gitignore`, dan `README.md` ke direktori baru.
+Menolak menimpa file yang sudah ada, kecuali diberi `--force`.
+
+## Contoh: `examples/echo-bot.py`
+
+Satu bot lengkap yang memakai `load_config`, `TelegramClient`,
+`StateStore`, dan `validate_init_data` (perintah `/webapp <initData>`):
+
+```bash
+cp .env.example .env   # isi TELEGRAM_BOT_TOKEN + TELEGRAM_CHAT_ID
+pip install -r requirements.txt
+python examples/echo-bot.py
+```
 
 ## Tes
 
