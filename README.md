@@ -1,6 +1,6 @@
 # DMI Core
 
-Pondasi bersama (shared core) untuk bot Telegram dan mini-app DMI — ditulis
+Pondasi bersama (shared core) untuk bot Telegram, Logistik dan mini-app DMI — ditulis
 dalam Python (stdlib + `requests` saja) agar mudah dipakai ulang oleh semua
 bot. Bot pertama yang memakainya: [nft-mint-alert-bot](https://github.com/sunarus/nft-mint-alert-bot).
 
