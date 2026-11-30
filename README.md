@@ -9,6 +9,33 @@ bot. Bot pertama yang memakainya: [nft-mint-alert-bot](https://github.com/sunaru
 > wallet helpers, and scheduling helpers. Alerts only — it never mints, signs,
 > claims, or moves funds.
 
+## Semua repositori DMI
+
+DMI-Core adalah repositori utama — semua repositori di bawah ini terhubung ke sini.
+
+### Bot & mini-app Telegram
+
+- [nft-mint-alert-bot](https://github.com/sunarus/nft-mint-alert-bot) — pantau free mint / FCFS NFT + klaim airdrop, memakai `dmi_core`.
+- [telegram-mini-apps](https://github.com/sunarus/telegram-mini-apps) — template Telegram Mini App + bot.
+- [cat-meme-nft-creator](https://github.com/sunarus/cat-meme-nft-creator) — generator meme kucing + builder koleksi NFT.
+
+### Logistik
+
+- [warehouse-logistics](https://github.com/sunarus/warehouse-logistics) — inventori, lokasi & laporan stok (Python stdlib + SQLite).
+- [mining-contractor-logistics](https://github.com/sunarus/mining-contractor-logistics) — armada alat berat, site, operator & work order kontraktor mining.
+- [distributor-material-sparepart-logistics](https://github.com/sunarus/distributor-material-sparepart-logistics) — distributor material bangunan & spare part.
+
+### Perkakas
+
+- [Github](https://github.com/sunarus/Github) — GitHub Tools: backup repo, star tracker, Actions workflows.
+- [Linux](https://github.com/sunarus/Linux) — skrip VPS Linux.
+
+### Entri make.fun
+
+- [btc-race-bot](https://github.com/sunarus/btc-race-bot) — bot trading BTC (Donchian breakout), lomba 24 jam.
+- [btc-race-4h-bot](https://github.com/sunarus/btc-race-4h-bot) — bot scalping BTC (EMA trend ladder), lomba 4 jam.
+- [boost-x-bot](https://github.com/sunarus/boost-x-bot) — entri "Boost make.fun's newest posts on X".
+
 ## Isi paket `dmi_core`
 
 | Modul | Fungsi |
