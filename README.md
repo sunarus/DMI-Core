@@ -1,4 +1,4 @@
-# DMI Core AI
+# DMI Core
 
 Pondasi bersama (shared core) untuk bot Telegram dan mini-app DMI — ditulis
 dalam Python (stdlib + `requests` saja) agar mudah dipakai ulang oleh semua
@@ -87,7 +87,7 @@ WATCH_WALLETS=0xbb7a...1826,0xdfae...0d5e python -m dmi_core doctor
 Contoh keluaran:
 
 ```
-DMI Core AI v0.2.0 — doctor check
+DMI Core v0.2.0 — doctor check
 Konfigurasi:
   TELEGRAM_BOT_TOKEN: KOSONG
   TELEGRAM_CHAT_ID: KOSONG

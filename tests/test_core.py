@@ -1,4 +1,4 @@
-"""Test suite untuk DMI Core AI (unittest, stdlib saja).
+"""Test suite untuk DMI Core (unittest, stdlib saja).
 
 Jalankan:  python3 -m unittest discover -s tests -v
 """

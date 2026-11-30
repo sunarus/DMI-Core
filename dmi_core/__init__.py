@@ -1,4 +1,4 @@
-"""DMI Core AI — pondasi bersama untuk bot Telegram dan mini-app DMI.
+"""DMI Core — pondasi bersama untuk bot Telegram dan mini-app DMI.
 
 Paket kecil berbahasa Python (stdlib + requests) yang dipakai ulang oleh
 semua bot DMI: konfigurasi dari environment, klien Telegram, penyimpanan

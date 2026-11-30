@@ -31,7 +31,7 @@ from dmi_core import __version__
 from dmi_core.config import ConfigError, load_config
 from dmi_core.wallets import check_claims, is_valid_evm_address
 
-USAGE = """DMI Core AI v{version}
+USAGE = """DMI Core v{version}
 
 Penggunaan:
   python -m dmi_core doctor          periksa konfigurasi + cek klaim wallet
@@ -148,7 +148,7 @@ Pesan yang sudah dibalas tidak dikirim dua kali (dedup via StateStore).
 
 def cmd_doctor() -> int:
     """Jalankan doctor check, kembalikan 0 bila semua OK, 1 bila ada masalah."""
-    print(f"DMI Core AI v{__version__} — doctor check")
+    print(f"DMI Core v{__version__} — doctor check")
     print("=" * 44)
     try:
         config = load_config()
