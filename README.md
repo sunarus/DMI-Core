@@ -37,6 +37,10 @@ DMI-Core adalah repositori utama — semua repositori di bawah ini terhubung ke 
 - [btc-race-4h-bot](https://github.com/sunarus/btc-race-4h-bot) — bot scalping BTC (EMA trend ladder), lomba 4 jam.
 - [boost-x-bot](https://github.com/sunarus/boost-x-bot) — entri "Boost make.fun's newest posts on X".
 
+### Bug bounty
+
+- [bug-bounty-skills](https://github.com/sunarus/bug-bounty-skills) — 12 skill untuk garap bug bounty: smart contract (Immunefi), web, recon, validasi & laporan.
+
 ## Isi paket `dmi_core`
 
 | Modul | Fungsi |
