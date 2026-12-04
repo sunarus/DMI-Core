@@ -41,6 +41,10 @@ DMI-Core adalah repositori utama — semua repositori di bawah ini terhubung ke 
 
 - [bug-bounty-skills](https://github.com/sunarus/bug-bounty-skills) — 12 skill untuk garap bug bounty: smart contract (Immunefi), web, recon, validasi & laporan.
 
+### Trading
+
+- [trading-skills](https://github.com/sunarus/trading-skills) — 14 skill trading, satu tugas satu alat: data live, prediksi, backtest & paper trading.
+
 ## Isi paket `dmi_core`
 
 | Modul | Fungsi |
