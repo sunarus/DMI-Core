@@ -19,6 +19,7 @@ DMI-Core adalah repositori utama — semua repositori di bawah ini terhubung ke 
 - [nft-mint-alert-bot](https://github.com/sunarus/nft-mint-alert-bot) — pantau free mint / FCFS NFT + klaim airdrop, memakai `dmi_core`.
 - [telegram-mini-apps](https://github.com/sunarus/telegram-mini-apps) — template Telegram Mini App + bot.
 - [cat-meme-nft-creator](https://github.com/sunarus/cat-meme-nft-creator) — generator meme kucing + builder koleksi NFT.
+- [wallet-key-bot](https://github.com/sunarus/wallet-key-bot) — generator 12 kata wallet Ethereum + simpan alamat (multi-user, pakai izin dulu), memakai `dmi_core`.
 
 ### Logistik
 
