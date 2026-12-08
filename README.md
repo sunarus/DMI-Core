@@ -40,7 +40,11 @@ DMI-Core adalah repositori utama — semua repositori di bawah ini terhubung ke 
 
 ### Bug bounty
 
-- [bug-bounty-skills](https://github.com/sunarus/bug-bounty-skills) — 12 skill untuk garap bug bounty: smart contract (Immunefi), web, recon, validasi & laporan.
+- [bug-bounty-skills](https://github.com/sunarus/bug-bounty-skills) — 28 skill untuk garap bug bounty: radar program, pengujian API/OAuth/wallet, audit kontrak (statis + fuzz), recon/nuclei, validasi, laporan & pipeline. 13 di antaranya skill baru dari 8 Des 2026.
+
+### Sales & Marketing Tools
+
+- [sales-marketing-tools](https://github.com/sunarus/sales-marketing-tools) — 2 skill untuk cari pelanggan dan pelajari iklan kompetitor: lead-research-assistant dan competitive-ads-extractor.
 
 ### Trading
 
