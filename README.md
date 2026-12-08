@@ -40,7 +40,7 @@ DMI-Core adalah repositori utama — semua repositori di bawah ini terhubung ke 
 
 ### Bug bounty
 
-- [bug-bounty-skills](https://github.com/sunarus/bug-bounty-skills) — 47 skill untuk garap bug bounty: radar program, pengujian API/OAuth/wallet, audit kontrak (statis + fuzz), recon/nuclei, validasi, laporan & pipeline, plus mobile, vektor serangan DeFi, bypass autentikasi, keamanan pembayaran, dan ops profesional, serta XSS lanjut, SSRF lanjut, request smuggling & cache poisoning, client-side, monitoring recon berkelanjutan, subdomain takeover, GraphQL/WebSocket, dan injection/server-side (SQLi, SSTI, XXE, deserialisasi, file upload & LFI/RFI, command injection, NoSQL/LDAP). 32 di antaranya skill baru dari 8 Des 2026.
+- [bug-bounty-skills](https://github.com/sunarus/bug-bounty-skills) — 57 skill untuk garap bug bounty: radar program, pengujian API/OAuth/wallet, audit kontrak (statis + fuzz), recon/nuclei, validasi, laporan & pipeline, plus mobile, vektor serangan DeFi, bypass autentikasi, keamanan pembayaran, dan ops profesional, serta XSS lanjut, SSRF lanjut, request smuggling & cache poisoning, client-side, monitoring recon berkelanjutan, subdomain takeover, GraphQL/WebSocket, dan injection/server-side (SQLi, SSTI, XXE, deserialisasi, file upload & LFI/RFI, command injection, NoSQL/LDAP), serta manajemen sesi, host header, web cache deception, mass assignment, clickjacking, CRLF, function-level access, webhook security, LLM prompt injection, dan captcha bypass. 42 di antaranya skill baru dari 8 Des 2026.
 
 ### Sales & Marketing Tools
 
